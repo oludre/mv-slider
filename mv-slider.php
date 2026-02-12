@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: MV Slider
- * Plugin URI: https://www.wordpress.org/appy-mv-slider
+ * Plugin URI: https://www.wordpress.org/mv-slider
  * Description: My plugin's description
  * Version: 1.0
  * Requires at least: 5.6
@@ -28,7 +28,7 @@ You should have received a copy of the GNU General Public License
 along with MV Slider. If not, see https://www.wordpress.org/appy-mv-slider.
 */
 
-if(!defined(ABSPATH)){
+if(!defined('ABSPATH')){
     exit;
 }
 
@@ -36,6 +36,9 @@ if(!class_exists('MV_Slider')){
     class MV_Slider{
         function  __construct(){
             $this->defineConstants();
+
+            require_once (MV_SLIDER_PATH . 'post-types/class.mv-slider-cpt.php');
+            $mvSliderPostType = new MV_Slider_Post_Type();
         }
 
         public function defineConstants(){

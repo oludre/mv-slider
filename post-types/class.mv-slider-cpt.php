@@ -4,16 +4,40 @@ if(!class_exists('MV_Slider_Post_Type')){
         public function __construct()
         {
             add_action('init',[$this, 'createPostType']);
+            add_action('add_meta_boxes', [$this, 'addMetaBoxes']);
         }
 
         public function createPostType(){
+            $labels = array(
+                'name'                  => _x( 'Sliders', 'Post type general name', 'mv-slider' ),
+                'singular_name'         => _x( 'Slider', 'Post type singular name', 'mv-slider' ),
+                'menu_name'             => _x( 'Sliders', 'Admin Menu text', 'mv-slider' ),
+                'name_admin_bar'        => _x( 'Slider', 'Add New on Toolbar', 'mv-slider' ),
+                'add_new'               => __( 'Add New', 'mv-slider' ),
+                'add_new_item'          => __( 'Add New Slider', 'mv-slider' ),
+                'new_item'              => __( 'New Slider', 'mv-slider' ),
+                'edit_item'             => __( 'Edit Slider', 'mv-slider' ),
+                'view_item'             => __( 'View Slider', 'mv-slider' ),
+                'all_items'             => __( 'All Sliders', 'mv-slider' ),
+                'search_items'          => __( 'Search Sliders', 'mv-slider' ),
+                'parent_item_colon'     => __( 'Parent Sliders:', 'mv-slider' ),
+                'not_found'             => __( 'No sliders found.', 'mv-slider' ),
+                'not_found_in_trash'    => __( 'No sliders found in Trash.', 'mv-slider' ),
+                'featured_image'        => _x( 'Slider Cover Image', 'Overrides the “Featured Image” phrase for this post type. Added in 4.3', 'mv-slider' ),
+                'archives'              => _x( 'Slider archives', 'The post type archive label used in nav menus. Default “Post Archives”. Added in 4.4', 'mv-slider' ),
+                'insert_into_item'      => _x( 'Insert into slider', 'Overrides the “Insert into post”/”Insert into page” phrase (used when inserting media into a post). Added in 4.4', 'mv-slider' ),
+                'uploaded_to_this_item' => _x( 'Uploaded to this slider', 'Overrides the “Uploaded to this post”/”Uploaded to this page” phrase (used when viewing media attached to a post). Added in 4.4', 'mv-slider' ),
+                'filter_items_list'     => _x( 'Filter sliders list', 'Screen reader text for the filter links heading on the post type listing screen. Default “Filter posts list”/”Filter pages list”. Added in 4.4', 'mv-slider' ),
+                'items_list_navigation' => _x( 'Sliders list navigation', 'Screen reader text for the pagination heading on the post type listing screen. Default “Posts list navigation”/”Pages list navigation”. Added in 4.4', 'mv-slider' ),
+                'items_list'            => _x( 'Sliders list', 'Screen reader text for the items list heading on the post type listing screen. Default “Posts list”/”Pages list”. Added in 4.4', 'mv-slider' ),
+                'test' => __()
+            );
+
+            
             register_post_type('mv-slider', [
                 'label' => 'Slider',
                 'description' => 'CPT for MV Slider Plugin',
-                'labels' => [
-                    'name' => 'Sliders',
-                    'singular_name' => 'Slider'
-                ],
+                'labels' => $labels,
                 'public' => true,
                 'supports' => ['title', 'editor', 'thumbnail'],
                 'hierarchical' => false,
@@ -29,6 +53,14 @@ if(!class_exists('MV_Slider_Post_Type')){
                 'show_in_rest' => true,
                 'menu_icon' => 'dashicons-images-alt2',
             ]);
+        }
+
+        public function addMetaBoxes(){
+            add_meta_box('mv_slider_meta_box', 'Link Options', [$this, 'addInnerMetaBoxes'], 'mv-slider', 'normal', 'high');
+        }
+
+        public function addInnerMetaBoxes($post){
+            //
         }
     }
 }
