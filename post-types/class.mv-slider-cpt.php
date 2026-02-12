@@ -5,6 +5,7 @@ if(!class_exists('MV_Slider_Post_Type')){
         {
             add_action('init',[$this, 'createPostType']);
             add_action('add_meta_boxes', [$this, 'addMetaBoxes']);
+            add_action('save_post', [$this, 'save_slider_post', 10, 2]);
         }
 
         public function createPostType(){
@@ -60,7 +61,19 @@ if(!class_exists('MV_Slider_Post_Type')){
         }
 
         public function addInnerMetaBoxes($post){
-            //
+            require_once(MV_SLIDER_PATH . 'views/mv-slider_metabox.php');
+        }
+
+        public function save_slider_post($postId){
+            if(isset($_POST['action']) && $_POST['action'] == 'editpost'){
+                $oldLinkText = get_post_meta($postId,'mv_slider_link_text', true);
+                $newLinkText = $_POST['mv_slider_link_text'];
+                $oldLinkUrl = get_post_meta($postId,'mv_slider_link_url', true);
+                $newLinkUrl = $_POST['mv_slider_link_url'];
+
+                update_post_meta($postId, 'mv_slider_link_text', $newLinkText, $oldLinkText);
+                update_post_meta($postId, 'mv_slider_link_url', $newLinkUrl, $oldLinkUrl);
+            }
         }
     }
 }
