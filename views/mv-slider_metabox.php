@@ -1,4 +1,9 @@
+<?php
+$meta = get_post_meta($post->ID);
+?>
+
 <table class="form-table mv-slider-metabox">
+    <input type="hidden" name="mv_slider_nonce" value="<?php echo wp_create_nonce('mv_slider_nonce'); ?>" />
     <tr>
         <th>
             <label for="mv_slider_link_text">Link Text</label>
@@ -9,7 +14,7 @@
                 name="mv_slider_link_text"
                 id="mv_slider_link_text"
                 class="regular-text link-text"
-                value=""
+                value="<?php echo esc_html($meta['mv_slider_link_text']); ?>"
                 required
             >
         </td>
@@ -24,7 +29,7 @@
                 name="mv_slider_link_url"
                 id="mv_slider_link_url"
                 class="regular-text link-url"
-                value=""
+                value="<?php echo esc_url($meta['mv_slider_link_text']); ?>"
                 required
             >
         </td>

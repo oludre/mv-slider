@@ -37,6 +37,8 @@ if(!class_exists('MV_Slider')){
         function  __construct(){
             $this->defineConstants();
 
+            add_action('admin_menu', [$this, 'addMenu']);
+
             require_once (MV_SLIDER_PATH . 'post-types/class.mv-slider-cpt.php');
             $mvSliderPostType = new MV_Slider_Post_Type();
         }
@@ -58,6 +60,41 @@ if(!class_exists('MV_Slider')){
 
         public static function uninstall(){
             //
+        }
+
+        public function addMenu(){
+            add_menu_page(
+                'MV Slider options',
+                'MV Slider',
+                'manage_options',
+                'mv_slider_admin',
+                [$this, 'mvSliderSettingsPage'],
+                'dashicons-images-alt2'
+            );
+
+            add_submenu_page(
+                'mv_slider_admin',
+                'Manage Slides',
+                'Manage Slides',
+                'manage_options',
+                'edit.php?post_type=mv-slider',
+                null,
+                null
+            );
+
+            add_submenu_page(
+                'mv_slider_admin',
+                'Add New Slide',
+                'Add New Slide',
+                'manage_options',
+                'post-new.php?post_type=mv-slider',
+                null,
+                null
+            );
+        }
+
+        public function mvSliderSettingsPage(){
+            echo 'Test page';
         }
     }
 }
